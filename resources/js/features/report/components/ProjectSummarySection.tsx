@@ -1,4 +1,3 @@
-
 import { Link } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import type { ReportProjectRow } from '@/features/report/type/report';
@@ -65,7 +64,7 @@ export default function ProjectSummarySection({
     };
 
     return (
-        <section className="flex flex-col gap-4 rounded-xl bg-[#121215] p-4 shadow-md md:p-6">
+        <section className="flex break-inside-avoid flex-col gap-4 rounded-xl bg-[#121215] p-4 shadow-md md:p-6">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div>
                     <h2 className="text-base font-bold tracking-tight text-[#fafafa]">
@@ -76,7 +75,7 @@ export default function ProjectSummarySection({
                     </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 print:hidden">
                     <div className="relative w-full md:w-64">
                         <MaterialIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-[18px] text-[#a1a1aa]">
                             search
@@ -95,7 +94,7 @@ export default function ProjectSummarySection({
             </div>
 
             <div className="-mx-4 overflow-x-auto px-4 md:-mx-6 md:px-6">
-                <table className="w-full min-w-[760px] border-collapse text-left">
+                <table className="w-full min-w-[760px] border-collapse text-left print:min-w-0">
                     <thead>
                         <tr className="rounded-lg bg-[#0f0f12] text-[11px] font-bold tracking-wider text-[#a1a1aa] uppercase">
                             <th className="rounded-l-lg px-4 py-3">
@@ -105,12 +104,10 @@ export default function ProjectSummarySection({
                             <th className="w-48 px-3 py-3">
                                 Remediation Progress
                             </th>
-                            <th className="px-3 py-3">
-                                Vulnerability Status
-                            </th>
+                            <th className="px-3 py-3">Vulnerability Status</th>
                             <th className="px-3 py-3">Last Activity</th>
                             <th className="px-3 py-3">Status</th>
-                            <th className="rounded-r-lg px-4 py-3 text-right">
+                            <th className="rounded-r-lg px-4 py-3 text-right print:hidden">
                                 Actions
                             </th>
                         </tr>
@@ -187,10 +184,13 @@ export default function ProjectSummarySection({
                                             >
                                                 <span
                                                     className={`h-1.5 w-1.5 rounded-full ${
-                                                        item.includes('Critical') ||
+                                                        item.includes(
+                                                            'Critical',
+                                                        ) ||
                                                         item.includes('High')
                                                             ? 'bg-[#ef4444]'
-                                                            : item === 'All Cleared'
+                                                            : item ===
+                                                                'All Cleared'
                                                               ? 'bg-[#34d399]'
                                                               : 'bg-amber-400'
                                                     }`}
@@ -213,7 +213,7 @@ export default function ProjectSummarySection({
                                     </span>
                                 </td>
 
-                                <td className="px-4 py-3.5 text-right">
+                                <td className="px-4 py-3.5 text-right print:hidden">
                                     <Link
                                         href={`/vulnerabilities?target_id=${project.id}`}
                                         aria-label={`View findings for ${project.name}`}

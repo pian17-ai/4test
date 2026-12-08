@@ -1,4 +1,3 @@
-
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 
@@ -64,7 +63,7 @@ export default function HeaderReportSection({
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5 print:hidden">
                     <button
                         type="button"
                         onClick={() => window.print()}

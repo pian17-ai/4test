@@ -79,8 +79,7 @@ export default function RemediationSection({
               )
             : 0;
 
-    const medLowBarPct =
-        overview.totalUnresolved > 0 ? 100 - highBarPct : 0;
+    const medLowBarPct = overview.totalUnresolved > 0 ? 100 - highBarPct : 0;
 
     return (
         <div className="mb-8 grid grid-cols-1 gap-5 xl:grid-cols-12">
@@ -94,7 +93,7 @@ export default function RemediationSection({
                     </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3 print:grid-cols-3">
                     <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-[#121215] p-5 shadow-md">
                         <span className="block text-[11px] font-bold tracking-widest text-[#a1a1aa] uppercase">
                             Overall Remediation
@@ -249,7 +248,7 @@ export default function RemediationSection({
                 </div>
             </section>
 
-            <section className="flex flex-col gap-3 xl:col-span-5">
+            <section className="flex break-inside-avoid flex-col gap-3 xl:col-span-5">
                 <div className="flex items-center justify-between px-1">
                     <span className="text-xs font-bold tracking-wider text-[#a1a1aa] uppercase">
                         Remediation Progress
@@ -272,7 +271,7 @@ export default function RemediationSection({
                     </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between rounded-xl bg-[#121215] p-5 shadow-md">
+                <div className="flex flex-1 break-inside-avoid flex-col justify-between rounded-xl bg-[#121215] p-5 shadow-md">
                     {progressSeries.length === 0 ? (
                         <div className="flex h-44 items-center justify-center font-mono text-xs text-[#71717a]">
                             No scan progress history found in database.

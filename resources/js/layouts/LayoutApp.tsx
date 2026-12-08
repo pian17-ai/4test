@@ -56,13 +56,14 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
     const { url, component, props } = usePage();
 
     // Mengambil data pengguna yang sedang login
-    const authUser = (
-        props as typeof props & {
-            auth?: {
-                user: AuthUser | null;
-            };
-        }
-    ).auth?.user ?? null;
+    const authUser =
+        (
+            props as typeof props & {
+                auth?: {
+                    user: AuthUser | null;
+                };
+            }
+        ).auth?.user ?? null;
 
     const userName = authUser?.name ?? 'User';
     const userEmail = authUser?.email ?? '';
@@ -153,7 +154,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
 
             {/* Sidebar */}
             <aside
-                className={`fixed top-0 left-0 z-50 flex h-full w-64 flex-col justify-between bg-[#0f0f12] shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-transform duration-200 ${
+                className={`fixed top-0 left-0 z-50 flex h-full w-64 flex-col justify-between bg-[#0f0f12] shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-transform duration-200 print:hidden ${
                     mobileSidebarOpen
                         ? 'translate-x-0'
                         : '-translate-x-full lg:translate-x-0'
@@ -162,10 +163,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                 <div className="flex flex-col">
                     {/* Logo */}
                     <div className="flex h-16 items-center justify-between px-6">
-                        <Link
-                            href="/"
-                            className="flex items-center gap-3"
-                        >
+                        <Link href="/" className="flex items-center gap-3">
                             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7c3aed] text-[#ede9fe]">
                                 <span className="material-symbols-outlined text-[20px]">
                                     security
@@ -204,12 +202,8 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    onClick={() =>
-                                        setMobileSidebarOpen(false)
-                                    }
-                                    aria-current={
-                                        active ? 'page' : undefined
-                                    }
+                                    onClick={() => setMobileSidebarOpen(false)}
+                                    aria-current={active ? 'page' : undefined}
                                     className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                                         active
                                             ? 'bg-[#18181b] font-semibold text-[#a78bfa]'
@@ -266,9 +260,9 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
             </aside>
 
             {/* Main Area */}
-            <div className="lg:pl-64">
+            <div className="lg:pl-64 print:pl-0">
                 {/* Header */}
-                <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between bg-[#0c0c0f]/80 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64 lg:px-8">
+                <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between bg-[#0c0c0f]/80 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64 lg:px-8 print:hidden">
                     {/* Search */}
                     <div className="flex max-w-md flex-1 items-center gap-3">
                         <button
@@ -305,9 +299,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                         <div className="hidden items-center gap-2 rounded bg-[#0f0f12] px-3 py-1 font-mono text-xs xl:flex">
                             <span className="h-2 w-2 animate-pulse rounded-full bg-[#34d399]" />
 
-                            <span className="text-[#fafafa]">
-                                10.150.0.1
-                            </span>
+                            <span className="text-[#fafafa]">10.150.0.1</span>
 
                             <span className="text-[#71717a]">•</span>
 
@@ -454,7 +446,7 @@ export default function LayoutApp({ children, title }: LayoutAppProps) {
                 )}
 
                 {/* Page Content */}
-                <main className="min-h-screen w-full bg-[#09090b] px-4 pt-16 lg:px-8">
+                <main className="min-h-screen w-full bg-[#09090b] px-4 pt-16 lg:px-8 print:px-0 print:pt-0">
                     {children}
                 </main>
             </div>
