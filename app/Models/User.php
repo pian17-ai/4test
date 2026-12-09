@@ -39,6 +39,8 @@ class User extends Authenticatable
 
     public const ROLE_APPROVER = 'admin_approver';
 
+    public const ROLE_MASTER = 'admin_master';
+
     /**
      * Get the attributes that should be cast.
      *
@@ -54,12 +56,17 @@ class User extends Authenticatable
 
     public function isChecker(): bool
     {
-        return $this->role === self::ROLE_CHECKER;
+        return in_array($this->role, [self::ROLE_CHECKER, self::ROLE_MASTER], true);
     }
 
     public function isApprover(): bool
     {
-        return $this->role === self::ROLE_APPROVER;
+        return in_array($this->role, [self::ROLE_APPROVER, self::ROLE_MASTER], true);
+    }
+
+    public function isMaster(): bool
+    {
+        return $this->role === self::ROLE_MASTER;
     }
 
     public function createdTargets(): HasMany

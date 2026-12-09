@@ -82,6 +82,24 @@ test('admin approver can approve a target', function () {
     expect($target->refresh()->is_verified)->toBeTrue();
 });
 
+test('admin master can register and approve a target', function () {
+    $master = User::factory()->create(['role' => User::ROLE_MASTER]);
+    $profile = approvalProfile();
+
+    $this->actingAs($master)->post(route('targets.store'), [
+        'address' => 'http://master.test',
+        'scan_profile_id' => $profile->id,
+    ])->assertRedirect();
+
+    $target = Target::query()->firstOrFail();
+
+    $this->actingAs($master)
+        ->patch(route('targets.verify', $target))
+        ->assertRedirect();
+
+    expect($target->refresh()->is_verified)->toBeTrue();
+});
+
 test('ZAP spider start is refused for an unverified target', function () {
     Http::fake();
 

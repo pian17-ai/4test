@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\GlobalController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScanJobController;
@@ -8,17 +9,12 @@ use App\Http\Controllers\ScanProfileController;
 use App\Http\Controllers\TargetController;
 use App\Http\Controllers\VulnerabilityController;
 use App\Http\Controllers\VulnerabilityReviewController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 // Guest: hanya untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'authenticate'])->middleware('throttle:5,1');
-
-    Route::get('/register', [RegisterController::class, 'show'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:5,1');
 });
 
 // Auth: hanya untuk pengguna yang sudah login
